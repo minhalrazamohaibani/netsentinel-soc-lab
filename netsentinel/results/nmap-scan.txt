@@ -1,0 +1,13 @@
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-11-26 03:29 +0500
+Nmap scan report for 10.10.2.10
+Host is up (0.0012s latency).
+
+PORT     STATE    SERVICE
+22/tcp   filtered ssh
+80/tcp   filtered http
+135/tcp  open     msrpc
+139/tcp  filtered netbios-ssn
+445/tcp  open     microsoft-ds
+3389/tcp filtered ms-wbt-server
+
+Nmap done: 1 IP address (1 host up) scanned in 1.77 seconds

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="780" viewBox="0 0 1300 780" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e9c"/></marker>
+</defs>
+<rect width="1300" height="780" fill="#ffffff"/>
+<text x="650" y="40" font-size="24" font-weight="bold" text-anchor="middle">NetSentinel SIEM Lab: architecture and addressing plan</text>
+<text x="650" y="66" font-size="14" text-anchor="middle" fill="#333">Two routers (Linux namespaces r1, r2), three subnets, one transit network, static routing. Host: Arch Linux, QEMU/KVM/libvirt.</text>
+
+<rect x="30" y="270" width="300" height="220" rx="8" fill="#f4f8ff" stroke="#1f4e9c" stroke-width="2"/>
+<text x="180" y="292" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f4e9c">Subnet A 10.10.1.0/24 (test LAN)</text>
+<rect x="50" y="305" width="260" height="170" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="180" y="328" font-size="14" font-weight="bold" text-anchor="middle">Arch Linux host</text>
+<text x="180" y="348" font-size="12" text-anchor="middle">test / attack workstation</text>
+<text x="180" y="370" font-size="12" text-anchor="middle">h-r1: 10.10.1.10/24</text>
+<text x="180" y="388" font-size="12" text-anchor="middle">gateway 10.10.1.1</text>
+<text x="180" y="410" font-size="11" text-anchor="middle">nmap, ping, traceroute,</text>
+<text x="180" y="426" font-size="11" text-anchor="middle">iperf3, dumpcap/tcpdump,</text>
+<text x="180" y="442" font-size="11" text-anchor="middle">Wireshark, browser (HTTPS 443)</text>
+
+<rect x="430" y="305" width="190" height="150" rx="6" fill="#fff8e8" stroke="#a66b00" stroke-width="2"/>
+<text x="525" y="328" font-size="15" font-weight="bold" text-anchor="middle">R1 (netns r1)</text>
+<text x="525" y="350" font-size="12" text-anchor="middle">r1-h 10.10.1.1/24</text>
+<text x="525" y="368" font-size="12" text-anchor="middle">r1-r2 10.10.12.1/30</text>
+<text x="525" y="392" font-size="11" text-anchor="middle">static routes:</text>
+<text x="525" y="408" font-size="11" text-anchor="middle">10.10.2.0/24, 10.10.3.0/24</text>
+<text x="525" y="424" font-size="11" text-anchor="middle">via 10.10.12.2</text>
+<text x="525" y="444" font-size="11" text-anchor="middle">ip_forward = 1</text>
+
+<rect x="770" y="260" width="230" height="240" rx="6" fill="#fff8e8" stroke="#a66b00" stroke-width="2"/>
+<text x="885" y="284" font-size="15" font-weight="bold" text-anchor="middle">R2 (netns r2)</text>
+<text x="885" y="310" font-size="12" text-anchor="middle">r2-r1 10.10.12.2/30</text>
+<text x="885" y="330" font-size="12" text-anchor="middle">r2-b 10.10.2.1/24</text>
+<text x="885" y="350" font-size="12" text-anchor="middle">r2-c 10.10.3.1/24</text>
+<text x="885" y="378" font-size="11" text-anchor="middle">static route:</text>
+<text x="885" y="394" font-size="11" text-anchor="middle">10.10.1.0/24 via 10.10.12.1</text>
+<text x="885" y="414" font-size="11" text-anchor="middle">ip_forward = 1</text>
+<text x="885" y="440" font-size="11" font-weight="bold" fill="#c0392b" text-anchor="middle">tc netem + tc tbf on egress of</text>
+<text x="885" y="456" font-size="11" font-weight="bold" fill="#c0392b" text-anchor="middle">r2-b and r2-c</text>
+<text x="885" y="480" font-size="11" text-anchor="middle" fill="#333">delay / loss / bandwidth limit</text>
+
+<line x1="310" y1="380" x2="430" y2="380" stroke="#333" stroke-width="2.5"/>
+<text x="370" y="372" font-size="11" text-anchor="middle">10.10.1.0/24</text>
+<rect x="318" y="392" width="104" height="30" rx="4" fill="#fdebd0" stroke="#a66b00"/>
+<text x="370" y="405" font-size="10" text-anchor="middle">capture 01, 02</text>
+<text x="370" y="417" font-size="10" text-anchor="middle">on h-r1</text>
+
+<line x1="620" y1="380" x2="770" y2="380" stroke="#333" stroke-width="2.5"/>
+<text x="695" y="370" font-size="12" font-weight="bold" text-anchor="middle">Transit 10.10.12.0/30</text>
+<text x="640" y="398" font-size="10" text-anchor="middle">.1</text>
+<text x="750" y="398" font-size="10" text-anchor="middle">.2</text>
+
+<polyline points="1000,310 1040,310 1040,255 1080,255" fill="none" stroke="#333" stroke-width="2.5"/>
+<text x="1020" y="330" font-size="10" text-anchor="middle">r2-b</text>
+<polyline points="1000,450 1040,450 1040,535 1080,535" fill="none" stroke="#333" stroke-width="2.5"/>
+<text x="1020" y="470" font-size="10" text-anchor="middle">r2-c</text>
+
+<rect x="1060" y="120" width="220" height="240" rx="8" fill="#f4fff4" stroke="#1e7b34" stroke-width="2"/>
+<text x="1170" y="142" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e7b34">Subnet B 10.10.2.0/24</text><text x="1170" y="160" font-size="11" text-anchor="middle" fill="#1e7b34">Linux bridge br-b (Windows LAN)</text>
+<rect x="1080" y="180" width="180" height="150" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="1170" y="202" font-size="13" font-weight="bold" text-anchor="middle">Windows 11 VM</text>
+<text x="1170" y="220" font-size="12" text-anchor="middle">SOC-ENDPOINT-01</text>
+<text x="1170" y="244" font-size="12" text-anchor="middle">10.10.2.10/24</text>
+<text x="1170" y="260" font-size="12" text-anchor="middle">gateway 10.10.2.1</text>
+<text x="1170" y="282" font-size="11" text-anchor="middle">Sysmon + Wazuh agent 4.14.8</text>
+<text x="1170" y="298" font-size="11" text-anchor="middle">manager 10.10.3.10:1514</text>
+<text x="1170" y="316" font-size="10" fill="#a66b00" text-anchor="middle">capture 03 and runs on br-b</text>
+
+<rect x="1060" y="400" width="220" height="240" rx="8" fill="#f4fff4" stroke="#1e7b34" stroke-width="2"/>
+<text x="1170" y="418" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e7b34">Subnet C 10.10.3.0/24</text><text x="1170" y="435" font-size="11" text-anchor="middle" fill="#1e7b34">Linux bridge br-c (SIEM LAN)</text>
+<rect x="1080" y="448" width="180" height="172" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="1170" y="472" font-size="13" font-weight="bold" text-anchor="middle">Ubuntu 24.04 VM</text>
+<text x="1170" y="490" font-size="12" text-anchor="middle">Wazuh server 4.14.8</text>
+<text x="1170" y="514" font-size="12" text-anchor="middle">10.10.3.10/24</text>
+<text x="1170" y="530" font-size="12" text-anchor="middle">gateway 10.10.3.1</text>
+<text x="1170" y="554" font-size="11" text-anchor="middle">manager: TCP 1514, 1515</text>
+<text x="1170" y="570" font-size="11" text-anchor="middle">dashboard: HTTPS 443</text>
+<text x="1170" y="586" font-size="11" text-anchor="middle">iperf3 server: TCP 5201</text>
+<text x="1170" y="606" font-size="10" text-anchor="middle">indexer, custom rule 100100</text>
+
+<polyline points="180,305 180,215 1078,215" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8,5" marker-end="url(#ar)"/>
+<text x="620" y="205" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1  Nmap SYN scan, ICMP ping, traceroute: Arch → R1 → R2 → Windows (crosses both routers)</text>
+
+<polyline points="1260,300 1271,300 1271,480 1262,480" fill="none" stroke="#1f4e9c" stroke-width="2.5" stroke-dasharray="8,5" marker-end="url(#ab)"/>
+<text x="1068" y="377" font-size="10" font-weight="bold" fill="#1f4e9c">2  Wazuh agent: TCP 1514 / 1515</text>
+<text x="1068" y="391" font-size="10" fill="#1f4e9c">(physically via R2 only)</text>
+
+<rect x="30" y="660" width="1000" height="100" rx="6" fill="#fafafa" stroke="#999"/>
+<text x="45" y="682" font-size="12" font-weight="bold">Legend and flows</text>
+<text x="45" y="702" font-size="11">1  Attacker/test traffic from Subnet A to the endpoint: ICMP, TCP SYN scan (ports 22, 80, 135, 139, 445, 3389). Evidence: captures 01 and 02.</text>
+<text x="45" y="720" font-size="11">2  Telemetry: Sysmon event ID 1 → Wazuh agent → TCP 1514 → manager → rule 100100 → alert. Evidence: capture 03 and nine run captures.</text>
+<text x="45" y="738" font-size="11">3  Dashboard HTTPS 443 and iperf3 TCP 5201 from Arch to the Wazuh server (through R1, R2 and the shaped r2-c interface).</text>
+<text x="45" y="754" font-size="11">Impairments (netem delay and loss, tbf rate) are on R2's links towards Subnet B and C; conditions base / mod / high are defined in the report.</text>
+</svg>

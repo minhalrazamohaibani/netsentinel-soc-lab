@@ -1,0 +1,13 @@
+[Unit]
+Description=NetSentinel namespace topology
+After=systemd-modules-load.service
+Wants=systemd-modules-load.service
+Before=libvirtd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/bash /home/Anonymous/netsentinel/scripts/topo-up.sh
+
+[Install]
+WantedBy=multi-user.target

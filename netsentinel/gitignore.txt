@@ -1,0 +1,13 @@
+*.zip
+*.msi
+*.iso
+*.qcow2
+*.img
+winpkg/
+trigger.txt
+client.keys
+__pycache__/
+*.pyc
+.directory
+*.bak
+*~

@@ -1,0 +1,2 @@
+rule_100100_alerts=244
+without_marker=0

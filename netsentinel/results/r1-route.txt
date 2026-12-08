@@ -1,0 +1,4 @@
+10.10.1.0/24 dev r1-h proto kernel scope link src 10.10.1.1 
+10.10.2.0/24 via 10.10.12.2 dev r1-r2 
+10.10.3.0/24 via 10.10.12.2 dev r1-r2 
+10.10.12.0/30 dev r1-r2 proto kernel scope link src 10.10.12.1 

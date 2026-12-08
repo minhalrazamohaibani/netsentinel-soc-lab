@@ -1,0 +1,6 @@
+== r2-b
+qdisc netem 1: root refcnt 9 limit 1000 delay 50ms loss 2% seed 4964356543564946673
+qdisc tbf 10: parent 1:1 rate 2Mbit burst 10Kb lat 400ms 
+== r2-c
+qdisc netem 1: root refcnt 9 limit 1000 delay 50ms loss 2% seed 9042261860821616833
+qdisc tbf 10: parent 1:1 rate 2Mbit burst 10Kb lat 400ms 
